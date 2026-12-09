@@ -1,7 +1,6 @@
 
-MODEL = "gemini-3.5-flash-lite"
-
-MODEL_BENCHMARK = "gemini-3.1-flash-lite"
+MODEL = "gemini-3.6-flash"
+MODEL_BENCHMARK = "gemini-3.5-flash-lite"
 
 TEMPERATURE_TEXTO = 0.3
 TEMPERATURE_JSON = 0

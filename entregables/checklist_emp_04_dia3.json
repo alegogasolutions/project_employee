@@ -1,0 +1,31 @@
+{
+  "empleado_id": "emp_04",
+  "dia": 3,
+  "tareas": [
+    {
+      "id": "dia3_tarea1",
+      "titulo": "Revisar la checklist de lanzamiento de cohorte en Notion para la coordinación logística de programas",
+      "fuente_doc": "doc_ops_01",
+      "completada": false
+    },
+    {
+      "id": "dia3_tarea2",
+      "titulo": "Familiarizarse con el canal de Slack #ops-cohortes para la atención de incidencias en horario lectivo",
+      "fuente_doc": "doc_ops_01",
+      "completada": false
+    },
+    {
+      "id": "dia3_tarea3",
+      "titulo": "Agendar o realizar la reunión de seguimiento de 30 minutos con tu buddy de onboarding",
+      "fuente_doc": "doc_people_01",
+      "completada": false
+    },
+    {
+      "id": "dia3_tarea4",
+      "titulo": "Revisar la normativa y proceso de solicitud de vacaciones en Factorial",
+      "fuente_doc": "doc_rrhh_01",
+      "completada": false
+    }
+  ],
+  "mensaje_resumen": "En tu tercer día continuarás tu integración progresiva en Operations, profundizando en las herramientas de gestión de cohortes y apoyándote en tu buddy para resolver dudas operativas."
+}
