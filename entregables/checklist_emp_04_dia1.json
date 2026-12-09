@@ -1,0 +1,43 @@
+{
+  "empleado_id": "emp_04",
+  "dia": 1,
+  "tareas": [
+    {
+      "id": "dia1_tarea1",
+      "titulo": "Encender el portátil entregado por IT y seguir el asistente de configuración inicial",
+      "fuente_doc": "doc_it_01",
+      "completada": false
+    },
+    {
+      "id": "dia1_tarea2",
+      "titulo": "Activar el correo @bridgesa.example, Slack y el acceso de lectura a Notion antes de las 9:00",
+      "fuente_doc": "doc_bienvenida_01",
+      "completada": false
+    },
+    {
+      "id": "dia1_tarea3",
+      "titulo": "Asistir a la reunión de bienvenida por videollamada a las 9:30 (enlace en Google Calendar)",
+      "fuente_doc": "doc_bienvenida_01",
+      "completada": false
+    },
+    {
+      "id": "dia1_tarea4",
+      "titulo": "Unirse a los canales obligatorios de Slack: #general, #anuncios, #random y al canal de departamento #operations",
+      "fuente_doc": "doc_it_02",
+      "completada": false
+    },
+    {
+      "id": "dia1_tarea5",
+      "titulo": "Conectar con el buddy asignado del departamento para coordinar la primera reunión de 30 minutos",
+      "fuente_doc": "doc_people_01",
+      "completada": false
+    },
+    {
+      "id": "dia1_tarea6",
+      "titulo": "Revisar la checklist de lanzamiento de cohorte en Notion y el canal de incidencias #ops-cohortes",
+      "fuente_doc": "doc_ops_01",
+      "completada": false
+    }
+  ],
+  "mensaje_resumen": "¡Bienvenido/a al equipo de Operations en Bridge SA! El primer día se centra en configurar tus accesos e infraestructura, unirte a la reunión de bienvenida, conocer a tu buddy e introdúcirte en las herramientas clave de tu departamento."
+}

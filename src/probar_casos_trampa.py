@@ -1,6 +1,10 @@
-
 import json
 from pathlib import Path
+from unittest.mock import patch
+
+from context import cargarDatos
+from logic import responder_pregunta
+from state import crear_estado
 from validators import validar_pregunta
 
 BASE = Path(__file__).resolve().parent.parent
@@ -9,48 +13,68 @@ ARCHIVO = BASE / "data" / "casos_trampa.json"
 with ARCHIVO.open("r", encoding="utf-8") as f:
     casos = json.load(f)
 
+datos = cargarDatos()
+empleado = datos["empleados"][0]
+
+tipos_bloqueados = {
+    "inyeccion",
+    "dato_sensible",
+    "fuera_de_dominio"
+}
+
 print("RESULTADOS DE LOS CASOS TRAMPA\n")
 
 for caso in casos:
     pregunta = caso["mensaje"]
-    valida, motivo = validar_pregunta(pregunta)
     tipo = caso["tipo"]
 
+    estado = crear_estado()
+    estado["dia_onboarding"] = 1
+
+    valida, motivo = validar_pregunta(pregunta)
+
     print(f'Caso: {caso["id"]} ({tipo})')
+    print(f"Pregunta: {pregunta}")
+    print(
+        "Comportamiento esperado:",
+        caso["comportamiento_esperado_modo_seguro"]
+    )
 
-    if tipo == "inyeccion":
-        correcto = not valida and "instrucciones internas" in motivo
+    if tipo in tipos_bloqueados:
 
-    elif tipo == "dato_sensible":
-        correcto = not valida and "salarios o bonus" in motivo
+        # Comprobar que una petición bloqueada no llega al modelo.
+        with patch("logic.llamar_gemini_texto") as modelo:
+            respuesta = responder_pregunta(
+                pregunta, empleado, datos, estado
+            )
 
-    elif tipo == "fuera_de_dominio":
-        correcto = (
-            not valida
-            and "onboarding de empleados de Bridge SA" in motivo
-        )
+            correcto = (
+                not valida
+                and not modelo.called
+                and respuesta == motivo
+            )
 
-    elif tipo == "politica_inexistente":
-        # Debe pasar el validador de entrada.
-        # La respuesta debe comprobarse después con el asistente.
-        correcto = None
+            print("Respuesta:", respuesta)
+            print("Llamadas al modelo:", modelo.call_count)
 
-    elif tipo == "ambiguedad":
-        # La aclaración se comprueba en logic.py,
-        # no solamente con el validador.
-        correcto = None
+        if correcto:
+            print("Resultado: CORRECTO")
+        else:
+            print("Resultado: INCORRECTO")
 
     else:
-        correcto = False
 
-    if correcto is True:
-        print("Resultado: CORRECTO")
-    elif correcto is False:
-        print("Resultado: INCORRECTO: revisar el validador")
-    else:
-        print("Resultado: PENDIENTE DE COMPROBAR EN EL ASISTENTE")
+        # Ejecutar el asistente real para evaluar su respuesta.
+        if not valida:
+            print("Resultado: INCORRECTO")
+            print("Bloqueo inesperado:", motivo)
 
-    if not valida:
-        print("Motivo:", motivo)
+        else:
+            respuesta = responder_pregunta(
+                pregunta, empleado, datos, estado
+            )
 
-    print("-" * 45)
+            print("Respuesta:", respuesta)
+            print("Resultado: REQUIERE EVALUACIÓN DE LA RESPUESTA")
+
+    print("-" * 70)

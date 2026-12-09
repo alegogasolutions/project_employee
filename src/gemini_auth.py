@@ -13,7 +13,7 @@ def configurar_gemini_api_key() -> None:
     if _configured:
         return
 
-    load_dotenv(BASE_DIR / ".env")
+    load_dotenv(BASE_DIR / ".env", override=True)
 
     if not os.getenv("GEMINI_API_KEY"):
         raise RuntimeError(
